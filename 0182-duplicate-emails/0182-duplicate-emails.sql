@@ -1,3 +1,8 @@
 # Write your MySQL query statement below
-select email as Email from Person
-group by email having count(email)=2;
+with mail as(
+    select email, count(*) as ct
+    from Person 
+    group by email
+)
+select email from mail
+where mail.ct>1;
